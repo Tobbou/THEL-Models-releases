@@ -2,22 +2,47 @@
 
 Signed Windows releases of THEL Models, a small local tool for data modelling: entities,
 attributes and relations, laid out on canvases, kept as plain JSON files on your own disk.
-Nothing is sent anywhere; the program only asks this repository whether a newer release
-exists.
+AI agents such as Claude Code can use it too, through its built-in MCP server. Nothing is
+sent anywhere; the program only asks this repository whether a newer release exists.
 
 This repository holds releases only. The source is kept elsewhere.
 
 ## Install
 
-1. Download `THEL-Models-v<version>-win-x64.zip` from the latest release.
-2. Unpack it into `%LOCALAPPDATA%\Programs\THEL Models`.
-3. Start `THEL Models.exe`. Right-click its taskbar icon and choose "Pin to taskbar" to keep it there.
+1. Download `THEL-Models-v<version>-win-x64.zip` from the
+   [latest release](https://github.com/Tobbou/THEL-Models-releases/releases/latest).
+2. Unpack it anywhere, for example in Downloads, and start `THEL Models.exe`.
+3. Choose **Install**. Leave "Let Claude Code use THEL Models" ticked if you use Claude Code.
 
-Needs Windows 10 or 11 with the .NET 10 Desktop Runtime and the Microsoft Edge WebView2
-Runtime (part of Windows 11).
+It installs for you only, in `%LOCALAPPDATA%\Programs\THEL Models`, adds itself to the
+Start menu, and needs no administrator rights. The unpacked files can be deleted afterwards.
+To keep it on the taskbar, right-click its taskbar icon and choose "Pin to taskbar".
+
+Needs Windows 10 or 11 with the
+[.NET 10 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/10.0) (Windows
+offers it when it is missing) and the Microsoft Edge WebView2 Runtime (part of Windows 11).
+
+## Use it from Claude Code
+
+When connected (during the installation, or later with Help > Connect to Claude Code),
+Claude Code can create, change, check and export data models, and show them to you in the
+program window. Restart Claude Code once after connecting. It runs:
+
+```
+claude mcp add --scope user thel-models -- "%LOCALAPPDATA%\Programs\THEL Models\thel-models.exe" mcp
+```
+
+Any other MCP client can use the same command: `thel-models.exe` with the argument `mcp`.
+An agent that only has a shell can run `thel-models.exe guide` for the full instructions.
 
 ## Updates
 
 The program checks this repository when it starts and every six hours, and offers a newer
 release in a banner. It installs a release only when every file in it is validly signed:
 `THEL Models.exe` and `thel-models.exe` by Normal A/S, `WebView2Loader.dll` by Microsoft.
+
+## Remove it
+
+Close the program, delete `%LOCALAPPDATA%\Programs\THEL Models` and "THEL Models" in the
+Start menu, and run `claude mcp remove --scope user thel-models` if it was connected. Your
+models stay where you keep them.
