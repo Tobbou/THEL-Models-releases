@@ -9,18 +9,22 @@ This repository holds releases only. The source is kept elsewhere.
 
 ## Install
 
-1. Download `THEL-Models-v<version>-win-x64.zip` from the
+1. Download `THEL-Models-v<version>-setup.exe` from the
    [latest release](https://github.com/Tobbou/THEL-Models-releases/releases/latest).
-2. Unpack it anywhere, for example in Downloads, and start `THEL Models.exe`.
-3. Choose **Install**. Leave "Let Claude Code use THEL Models" ticked if you use Claude Code.
+2. Run it. Leave "Let Claude Code use THEL Models" ticked if you use Claude Code.
 
 It installs for you only, in `%LOCALAPPDATA%\Programs\THEL Models`, adds itself to the
-Start menu, and needs no administrator rights. The unpacked files can be deleted afterwards.
-To keep it on the taskbar, right-click its taskbar icon and choose "Pin to taskbar".
+Start menu and to Windows Settings > Apps, and needs no administrator rights. To keep it on
+the taskbar, right-click its taskbar icon and choose "Pin to taskbar".
 
 Needs Windows 10 or 11 with the
-[.NET 10 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/10.0) (Windows
-offers it when it is missing) and the Microsoft Edge WebView2 Runtime (part of Windows 11).
+[.NET 10 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/10.0) (Setup says so
+and offers the download when it is missing) and the Microsoft Edge WebView2 Runtime (part of
+Windows 11).
+
+**Prefer a zip?** Each release also has `THEL-Models-v<version>-win-x64.zip` with the same
+program. Unpack all of it, start `THEL Models.exe` and choose **Install**. This installs the
+same way, without the entry under Apps.
 
 ## Use it from Claude Code
 
@@ -43,6 +47,8 @@ release in a banner. It installs a release only when every file in it is validly
 
 ## Remove it
 
-Close the program, delete `%LOCALAPPDATA%\Programs\THEL Models` and "THEL Models" in the
-Start menu, and run `claude mcp remove --scope user thel-models` if it was connected. Your
-models stay where you keep them.
+Installed with the setup: Windows Settings > Apps, THEL Models, Uninstall. That also removes
+it from Claude Code. Installed from the zip: close the program, delete
+`%LOCALAPPDATA%\Programs\THEL Models` and "THEL Models" in the Start menu, and run
+`claude mcp remove --scope user thel-models` if it was connected. Your models stay where you
+keep them either way.
