@@ -17,10 +17,9 @@ It installs for you only, in `%LOCALAPPDATA%\Programs\THEL Models`, adds itself 
 Start menu and to Windows Settings > Apps, and needs no administrator rights. To keep it on
 the taskbar, right-click its taskbar icon and choose "Pin to taskbar".
 
-Needs Windows 10 or 11 with the
-[.NET 10 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/10.0) (Setup says so
-and offers the download when it is missing) and the Microsoft Edge WebView2 Runtime (part of
-Windows 11).
+Needs Windows 10 or 11, and nothing has to be installed first: .NET is inside the program
+(since 0.4.3). The window uses the Microsoft Edge WebView2 Runtime, which is part of Windows
+11; on Windows 10 Setup says so and offers the download if it is missing.
 
 **Prefer a zip?** Each release also has `THEL-Models-v<version>-win-x64.zip` with the same
 program. Unpack all of it, start `THEL Models.exe` and choose **Install**. This installs the
