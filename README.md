@@ -1,5 +1,13 @@
 # THEL Models releases
 
+> **THEL Models is now EDM - Eldrup Data Models.** New releases are published in
+> [Tobbou/EDM-releases](https://github.com/Tobbou/EDM-releases); install from there. This
+> repository is no longer updated. Its last release, 0.7.0, is EDM under the old file names,
+> so an installed THEL Models updates itself to EDM and moves along: program, settings and
+> Claude Code registration. Your models stay where they are.
+>
+> The rest of this page describes THEL Models up to 0.6.
+
 Signed Windows releases of THEL Models, a small local tool for data modelling: entities,
 attributes and relations, laid out on canvases, kept as plain JSON files on your own disk.
 AI agents such as Claude Code can use it too, through its built-in MCP server. Nothing is
